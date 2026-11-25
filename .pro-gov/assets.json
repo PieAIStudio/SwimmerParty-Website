@@ -102,10 +102,6 @@
       "placement": "manual"
     },
     {
-      "id": "third-party-skills/full-output-enforcement",
-      "placement": "manual"
-    },
-    {
       "id": "third-party-skills/gpt-taste",
       "placement": "manual"
     },
