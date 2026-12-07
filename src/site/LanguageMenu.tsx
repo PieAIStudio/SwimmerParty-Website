@@ -3,7 +3,8 @@
 import { useSiteLocale, useSiteI18n } from "@/i18n/client";
 import { useRouter } from "next/navigation";
 import { usePathname } from "@/i18n/navigation";
-import { localePath, MACHINE_LOCALES, machineTranslateUrl } from "@/i18n/routing";
+import { mtPickerLabel } from "@pieai/swimmer-i18n-kit/mt";
+import { catalogLocale, localePath, MACHINE_LOCALES, machineTranslateUrl } from "@/i18n/routing";
 import { SITE } from "@/content/site";
 import { GameLanguageMenu } from "@pieai/swimmer-ui-kit";
 
@@ -13,13 +14,17 @@ export function LanguageMenu({ variant = "rail" }: { variant?: "rail" | "panel" 
   const active = useSiteLocale();
   const pathname = usePathname();
   const router = useRouter();
+  const uiLanguage = catalogLocale(active);
   const options = [
     { id: "zh", label: t("common.languageName.zh"), meta: "" },
     { id: "en", label: t("common.languageName.en"), meta: "" },
     ...MACHINE_LOCALES.map((machine) => ({
       id: machine.code,
-      label: machine.label,
-      meta: t("common.machine"),
+      label: mtPickerLabel(
+        { code: machine.code, nativeName: machine.label, dir: machine.dir },
+        uiLanguage,
+      ),
+      meta: "",
     })),
   ];
   function select(id: string) {

@@ -10,6 +10,7 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - "@pieai/doc-gov"
   - "@pieai/pro-gov"
+  - "@pieai/swimmer-i18n-kit"
   - '@pieai/swimmer-ui-kit@3.2.1'
   - "@pieaistudio/swimmer-auth-kit@0.9.1"
   - '@oxfmt/binding-android-arm-eabi@0.72.0'

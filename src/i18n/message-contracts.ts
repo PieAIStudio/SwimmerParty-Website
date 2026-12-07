@@ -371,7 +371,6 @@ export interface MessageContracts {
   readonly "common.language": {  };
   readonly "common.languageName.en": {  };
   readonly "common.languageName.zh": {  };
-  readonly "common.machine": {  };
   readonly "common.mainNav": {  };
   readonly "common.menu": {  };
   readonly "common.next": { readonly "name": string | number | bigint | boolean | null | undefined | Date; };

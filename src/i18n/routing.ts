@@ -1,3 +1,5 @@
+import { MT_LANGUAGES, WEB_CHECKED_LANGUAGES } from "@pieai/swimmer-i18n-kit/web-languages";
+
 /**
  * Two authored locales, and only two.
  *
@@ -29,20 +31,31 @@ export const LOCALE_OG: Record<AppLocale, string> = {
 /**
  * Languages served by Google's translate proxy rather than by us.
  *
- * `code` is the `_x_tr_tl` target. The switcher labels these as machine
- * translation on screen — passing off a proxy render as an authored locale
- * is the same category of lie as a fake client logo.
+ * Derived from `@pieai/swimmer-i18n-kit/web-languages`: every preset language
+ * without a checked catalog on this site (`WEB_CHECKED_LANGUAGES` gaps plus
+ * `MT_LANGUAGES`) routes through the Google machine-translation path and is
+ * marked only in the language picker.
  */
-export const MACHINE_LOCALES = [
-  { code: "ja", label: "日本語" },
-  { code: "ko", label: "한국어" },
-  { code: "es", label: "Español" },
-  { code: "fr", label: "Français" },
-  { code: "de", label: "Deutsch" },
-  { code: "pt", label: "Português" },
-  { code: "ru", label: "Русский" },
-  { code: "ar", label: "العربية" },
-] as const;
+const AUTHORED_CATALOG_CODES = new Set<string>(
+  routing.locales.map((l) => (l === "zh" ? "zh-CN" : l)),
+);
+
+export const MACHINE_LOCALES: readonly {
+  readonly code: string;
+  readonly label: string;
+  readonly dir: "ltr" | "rtl";
+}[] = Object.freeze(
+  Array.from(
+    new Map(
+      [...WEB_CHECKED_LANGUAGES, ...MT_LANGUAGES]
+        .filter((language) => !AUTHORED_CATALOG_CODES.has(language.code))
+        .map((language) => [
+          language.code,
+          { code: language.code, label: language.nativeName, dir: language.dir },
+        ]),
+    ).values(),
+  ),
+);
 
 /**
  * Build a Google translate-proxy URL for an absolute page URL.

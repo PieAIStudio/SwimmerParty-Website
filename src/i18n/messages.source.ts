@@ -797,7 +797,6 @@ export const messages = {
     en: "Sign in for free to download the full pack.",
     zh: "免费登录泳者账号，就能一次下载整包。",
   },
-  "common.machine": { en: "Auto-translated · new tab", zh: "自动翻译 · 新标签页" },
   "common.mainNav": {
     en: "Main navigation",
     zh: "主导航",
