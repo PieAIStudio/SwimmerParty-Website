@@ -175,7 +175,7 @@
       "id": "pie-skills/design-before-build",
       "sourcePath": "skills/pie-skills/design-before-build",
       "delivery": "symlink",
-      "contentHash": "sha256:9930d01289a2bc8280eece1352ab2d156f848ed8202f0ded95d80ef5446d7a3c",
+      "contentHash": "sha256:77b786095341cf24a702fae68f836594fc12ded8d3a45e9bc863f6beb2ac8c1e",
       "placement": "auto",
       "targetPath": ".agents/skills/design-before-build"
     },
@@ -183,7 +183,7 @@
       "id": "pie-skills/goalcascade",
       "sourcePath": "skills/pie-skills/goalcascade",
       "delivery": "symlink",
-      "contentHash": "sha256:ef20c0d2fdf99f40e5dcbd10453d32a6a42f4c743b8be3428297774daa30a062",
+      "contentHash": "sha256:1cae1b2c06db12ae6d1df86929daf9ce796b994561c285e7760de969cba4a11d",
       "placement": "auto",
       "targetPath": ".agents/skills/goalcascade"
     },
