@@ -111,7 +111,7 @@
       "commands": ["node --test tools/test/*.test.ts"]
     },
     {
-      "paths": [".pro-gov/assets*", ".agents/skills/**", ".claude/skills"],
+      "paths": [".pro-gov/assets*", ".agents/skills/**", ".agents/manual-skills/**", ".claude/skills"],
       "commands": ["pnpm pro-gov assets check", "pnpm docs:check"]
     },
     {
