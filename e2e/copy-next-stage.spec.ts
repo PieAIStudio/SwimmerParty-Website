@@ -26,26 +26,23 @@ for (const locale of ["en", "zh"] as const) {
     await expect(page.getByText(m["studio.beliefs.1.body"], { exact: true })).toBeVisible();
   });
 }
-test("A4 automatic translation says new tab and preserves shared page state", async ({ page }) => {
-  await page.addInitScript(() => {
-    (window as Window & { opened?: string }).opened = undefined;
-    window.open = (url) => {
-      (window as Window & { opened?: string }).opened = String(url);
-      return null;
-    };
-  });
+test("only native languages are offered and switching retains page state", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/en/cast?a=tang-yunqiu#credit");
-  await page
-    .getByRole("button", { name: /English/ })
-    .filter({ visible: true })
-    .click();
-  await expect(page.getByText("Authored", { exact: true })).toHaveCount(0);
-  await page.getByRole("menuitemradio", { name: /日本語/ }).click();
-  const opened = await page.evaluate(() => (window as Window & { opened?: string }).opened);
-  const url = new URL(opened!);
-  expect(url.hostname).toBe("swimmerparty-swiminai-com.translate.goog");
-  expect(url.pathname).toBe("/en/cast");
-  expect(url.searchParams.get("a")).toBe("tang-yunqiu");
-  expect(url.searchParams.get("_x_tr_tl")).toBe("ja");
-  expect(url.hash).toBe("#credit");
+  await page.locator(".game-ui-language-trigger").filter({ visible: true }).click();
+  const options = page.getByRole("menuitemradio");
+  await expect(options).toHaveCount(2);
+  await expect(options.filter({ hasText: "English" })).toHaveCount(1);
+  await expect(options.filter({ hasText: "中文" })).toHaveCount(1);
+  await mkdir(".devspace-reports/party-no-mt", { recursive: true });
+  await page.screenshot({
+    path: ".devspace-reports/party-no-mt/language-desktop-1280.png",
+    animations: "disabled",
+  });
+  await page.getByRole("menuitemradio", { name: /中文/ }).click();
+  await expect(page).toHaveURL(/\/zh\/cast\?a=tang-yunqiu#credit$/);
+  expect(context.pages()).toHaveLength(1);
 });

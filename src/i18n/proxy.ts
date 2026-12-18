@@ -1,14 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { canonicalLocale } from "@pieai/swimmer-i18n-kit";
-import { SITE } from "@/content/site";
 import {
   catalogLocale,
   hasLocale,
   localePath,
-  machineTranslateUrl,
-  MACHINE_LOCALES,
   routing,
   type AppLocale,
+  withoutUnsupportedLocale,
 } from "./routing";
 
 function preferredLocale(cookie: string | undefined, acceptLanguage: string | null): AppLocale {
@@ -52,23 +50,16 @@ export function routeLocaleRequest(request: NextRequest) {
     }
     return response;
   }
-  // An explicit machine-locale prefix wins over a previously saved authored locale.
-  const machineLocale = MACHINE_LOCALES.find(({ code }) => code === segment);
-  if (machineLocale) {
-    const path = request.nextUrl.pathname.slice(segment.length + 1) || "/";
-    return NextResponse.redirect(
-      machineTranslateUrl(
-        SITE.url,
-        localePath(path, "en") + request.nextUrl.search,
-        machineLocale.code,
-      ),
-    );
+  const url = request.nextUrl.clone();
+  const unprefixed = withoutUnsupportedLocale(url.pathname);
+  if (unprefixed !== null) {
+    url.pathname = localePath(unprefixed, routing.defaultLocale);
+    return NextResponse.redirect(url);
   }
   const locale = preferredLocale(
     request.cookies.get("NEXT_LOCALE")?.value,
     request.headers.get("accept-language"),
   );
-  const url = request.nextUrl.clone();
   url.pathname = localePath(url.pathname, locale);
   const response = NextResponse.redirect(url);
   response.headers.set("Vary", "Accept-Language, Cookie");

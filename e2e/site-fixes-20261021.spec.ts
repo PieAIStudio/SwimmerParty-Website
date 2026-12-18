@@ -96,7 +96,7 @@ for (const locale of ["en", "zh"] as const) {
   }
 }
 
-test("mobile language bottom option is inside screen and responds to a real click", async ({
+test("mobile language menu offers only the native languages and switches in the same tab", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -105,28 +105,23 @@ test("mobile language bottom option is inside screen and responds to a real clic
   const dialog = page.locator("#site-menu");
   await dialog.locator(".game-ui-language-trigger").click();
   const options = dialog.getByRole("menuitemradio");
-  await expect(options.last()).toBeVisible();
-  await options.last().scrollIntoViewIfNeeded();
-  const box = await options.last().boundingBox();
+  await expect(options).toHaveCount(2);
+  const english = dialog.getByRole("menuitemradio", { name: /English/ });
+  await expect(english).toBeVisible();
+  const box = await english.boundingBox();
   expect(box).not.toBeNull();
   expect(box!.x).toBeGreaterThanOrEqual(0);
   expect(box!.x + box!.width).toBeLessThanOrEqual(390);
   expect(box!.y).toBeGreaterThanOrEqual(0);
   expect(box!.y + box!.height).toBeLessThanOrEqual(844);
-  await page.screenshot({ path: OUT + "/language-bottom-zh-390.png", animations: "disabled" });
-  await page.evaluate(() => {
-    (window as Window & { testLanguageLink?: string }).testLanguageLink = "";
-    window.open = (url) => {
-      (window as Window & { testLanguageLink?: string }).testLanguageLink = String(url);
-      return null;
-    };
+  await mkdir(".devspace-reports/party-no-mt", { recursive: true });
+  await page.screenshot({
+    path: ".devspace-reports/party-no-mt/language-phone-390.png",
+    animations: "disabled",
   });
-  await options.last().click();
-  await expect
-    .poll(() =>
-      page.evaluate(() => (window as Window & { testLanguageLink?: string }).testLanguageLink),
-    )
-    .not.toBe("");
+  await english.click();
+  await expect(page).toHaveURL(/\/en\/actors$/);
+  expect(page.context().pages()).toHaveLength(1);
 });
 
 test("a roster sample plays on tap and cast state follows to actor details", async ({ page }) => {

@@ -1,7 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 import en from "../messages/en/messages.json";
-import { MACHINE_LOCALES } from "../src/i18n/routing";
 
 const REPORT = ".devspace-reports/next-stage";
 async function screenshot(page: Page, name: string) {
@@ -9,26 +8,20 @@ async function screenshot(page: Page, name: string) {
   await page.screenshot({ path: `${REPORT}/${name}.png`, fullPage: false });
 }
 
-for (const { code } of MACHINE_LOCALES) {
-  test(`A1 ${code} prefix redirects root, nested page and query to the translation proxy`, async ({
-    request,
-  }) => {
+for (const code of ["ja", "pt-br", "fil", "zz-ZZ"]) {
+  test(`A1 unsupported ${code} goes directly to the English page`, async ({ request }) => {
     for (const [suffix, expected] of [
       ["", "/en"],
       ["/license", "/en/license"],
-      ["/cast?a=tang-yunqiu", "/en/cast"],
+      ["/cast?a=tang-yunqiu", "/en/cast?a=tang-yunqiu"],
     ]) {
-      const response = await request.get(`/${code}${suffix}`, {
-        maxRedirects: 0,
-        headers: { cookie: "NEXT_LOCALE=zh", "accept-language": "zh-CN" },
-      });
+      const headers = { cookie: "NEXT_LOCALE=zh", "accept-language": "zh-CN" };
+      const response = await request.get(`/${code}${suffix}`, { maxRedirects: 0, headers });
       expect(response.status()).toBe(307);
-      const url = new URL(response.headers().location);
-      expect(url.hostname).toBe("swimmerparty-swiminai-com.translate.goog");
-      expect(url.pathname).toBe(expected);
-      expect(url.searchParams.get("_x_tr_sl")).toBe("en");
-      expect(url.searchParams.get("_x_tr_tl")).toBe(code);
-      if (suffix.includes("?")) expect(url.searchParams.get("a")).toBe("tang-yunqiu");
+      const url = new URL(response.headers().location, response.url());
+      expect(url.origin).toBe(new URL(response.url()).origin);
+      expect(url.pathname + url.search).toBe(expected);
+      expect((await request.get(url.toString(), { maxRedirects: 0, headers })).status()).toBe(200);
     }
   });
 }
