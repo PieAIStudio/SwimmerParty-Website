@@ -168,7 +168,7 @@
       "id": "pie-rules/donors",
       "sourcePath": "rules/pie-rules/donors.md",
       "delivery": "symlink",
-      "contentHash": "sha256:cafa4916670ad86dae37b653b1d54bd3377c918831014aea2e60c7a7ac3dfdb1",
+      "contentHash": "sha256:3d4aa400213179cb851ef68b38819f9196cf4ca4ac30e9906b0b159cf7f950ea",
       "targetPath": "docs/policy/shared-rules/donors.md"
     },
     {
