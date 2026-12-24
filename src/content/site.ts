@@ -10,8 +10,8 @@ export const SITE = {
     zh: "原创 AI 演员，免费商用",
   } satisfies L,
   description: {
-    en: "Original animated AI actors with free image and voice packs. Free for commercial use; just credit SwimInAI.",
-    zh: "原创 AI 动画演员，免费图片和声音素材包。商用免费，署名 SwimInAI 即可。",
+    en: "Original animated AI actors with free image, voice, and prompt packs to keep characters consistent across AI tools. Free for commercial use; credit SwimInAI.",
+    zh: "SWIMMER PARTY（游泳派对）提供原创 AI 动画演员及免费参考图、声音样本与提示词素材包，帮助你在不同 AI 工具中保持同一角色形象稳定。支持免费商用，署名 SwimInAI 即可。",
   } satisfies L,
   /** Canonical production origin. The translate proxy is derived from it. */
   url: "https://swimmerparty.swiminai.com",
